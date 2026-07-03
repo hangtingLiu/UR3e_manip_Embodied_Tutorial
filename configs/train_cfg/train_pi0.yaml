@@ -1,0 +1,48 @@
+dataset:
+  repo_id: ur3e_pnp_teleop
+  root: Datasets/collect_data/ur3e_pnp_teleop
+
+policy:
+  type: pi0
+  pretrained_path: Weights/pi0_base
+  device: cuda
+  dtype: bfloat16
+  push_to_hub: false
+  compile_model: false
+  gradient_checkpointing: true
+  chunk_size: 50
+  n_action_steps: 10
+  max_state_dim: 32
+  max_action_dim: 32
+  image_resolution: [224, 224]
+  input_features:
+    observation.state:
+      type: STATE
+      shape: [7]
+    observation.images.agentview:
+      type: VISUAL
+      shape: [3, 480, 640]
+    observation.images.egocentric:
+      type: VISUAL
+      shape: [3, 480, 640]
+    observation.images.sideview:
+      type: VISUAL
+      shape: [3, 480, 640]
+  output_features:
+    action:
+      type: ACTION
+      shape: [7]
+
+output_dir: outputs/train/pi0_ur3e
+job_name: pi0_ur3e
+resume: false
+save_checkpoint: true
+save_freq: 10000
+batch_size: 8
+seed: 42
+num_workers: 8
+steps: 20000
+log_freq: 200
+
+wandb:
+  enable: false

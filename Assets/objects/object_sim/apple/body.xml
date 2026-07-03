@@ -1,0 +1,7 @@
+<mujocoinclude model="apple">
+
+    <geom name="apple_visual" mesh="apple" rgba=".4 0 0 1"/>
+    <geom name="apple_contact0" mesh="apple_contact0" class="object_col" group="3"/>
+    <geom name="apple_contact1" mesh="apple_contact1" class="object_col" group="3"/>
+
+</mujocoinclude>

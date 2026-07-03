@@ -1,0 +1,23 @@
+env:
+  xml_path: Assets/scenes/scene.xml
+  seed: null
+
+policy:
+  type: smolvla
+  path: outputs/train/smolvla_ur3e/checkpoints/last/pretrained_model
+  dataset_repo_id: ur3e_pnp_teleop
+  dataset_root: Datasets/collect_data/ur3e_pnp_teleop
+  device: cuda
+
+task:
+  mode: binary
+  instruction_template: Place the {object} on the plate.
+
+image_size: [640, 480]
+episodes: 10
+fps: 30
+max_steps: 1000
+post_success_rollout_s: 1.0
+
+logging:
+  dir: logs

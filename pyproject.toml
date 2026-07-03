@@ -1,0 +1,62 @@
+[project]
+name = "ur3e_pnp"
+version = "0.1.0"
+description = "UR3e AG95 MuJoCo embodied manipulation tutorial with data collection, cuRobo planning, and LeRobot training."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "glfw>=2.8.0",
+    "lerobot==0.4.3",
+    "matplotlib>=3.8.0",
+    "mujoco>=3.2.0",
+    "nvidia-curobo[cu12]",
+    "num2words>=0.5.13",
+    "numpy-quaternion>=2024.0.0",
+    "opencv-python>=4.9.0.80",
+    "pillow>=10.0.0",
+    "pyautogui>=0.9.54",
+    "pyyaml>=6.0.0",
+    "scipy>=1.11.0",
+    "torch==2.7.0",
+    "torchvision==0.22.0",
+    "transformers @ git+https://github.com/huggingface/transformers.git@fix/lerobot_openpi",
+    "transforms3d>=0.4.2",
+]
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["source"]
+
+[tool.uv]
+required-environments = [
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+override-dependencies = [
+    "packaging==23.0",
+    "numpy==1.26.0",
+]
+
+[tool.uv.extra-build-dependencies]
+flatdict = ["setuptools<81"]
+
+[tool.uv.sources]
+nvidia-curobo = { path = "third_party/curobo", editable = true }
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+[[tool.uv.index]]
+name = "nvidia"
+url = "https://pypi.nvidia.com/"
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu128"

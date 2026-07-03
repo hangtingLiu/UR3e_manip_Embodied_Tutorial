@@ -1,0 +1,49 @@
+env:
+  xml_path: Assets/scenes/scene.xml
+  seed: null
+  action_type: joint_angle
+  state_type: joint_angle
+  episodes: 100
+  fps: 30
+  render: true
+  stabilize_steps: 200
+  verbose: false
+  initial_joint_noise_deg: 3.0
+  episode_timeout_s: 60.0
+  # Save only after check_success() stays true for this long.
+  post_success_rollout_s: 1.0
+
+dataset:
+  repo_id: ur3e_pnp_curobo_auto
+  root: Datasets/collect_data
+  fps: 30
+  image_size: [640, 480]
+  robot_type: ur3e_sim
+  overwrite: false
+
+task:
+  mode: single
+  object: banana
+  instruction_template: Place the {object} on the plate.
+
+planner:
+  config: configs/curobo_cfg/ur3e_ag95_motiongen.yaml
+
+auto:
+  approach_height: 0.25
+  grasp_height: 0.18
+  lift_height: 0.35
+  pre_place_height: 0.35
+  place_height: 0.25
+  # MuJoCo simulation steps to wait after each gripper open/close command.
+  gripper_wait_steps: 30
+  # Do not retreat until left_finger_joint is below this open threshold.
+  gripper_open_threshold: 0.10
+  # Discard and reset if the gripper still is not open after this many seconds.
+  gripper_open_timeout_s: 1.0
+  # Seconds to keep checking success after post-place lift before discarding the episode.
+  success_wait_timeout_s: 3.0
+
+logging:
+  dir: logs
+  console: false

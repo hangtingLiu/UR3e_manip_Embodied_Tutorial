@@ -1,0 +1,8 @@
+# Scene obstacles in the UR3e base frame. Pose format is [x, y, z, qw, qx, qy, qz].
+
+cuboid:
+  simple_table:
+    # MuJoCo simple_table: world center [0.8, 0.6, 0.69], dims [1.6, 1.2, 0.1].
+    # Converted with robot_base_pos [1.0, 0.6, 0.745].
+    pose: [-0.2, 0.0, -0.055, 1.0, 0.0, 0.0, 0.0]
+    dims: [1.6, 1.2, 0.1]

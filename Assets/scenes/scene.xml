@@ -1,0 +1,78 @@
+<mujoco model="scene">
+
+    <size memory="500M"/>
+	
+    <!-- Import the robot arm and task objects. -->
+	<include file="../robots/ur3e_ag95/ur3e_ag95.xml" />
+    <include file="../objects/objaverse/plate_11/model_new.xml"/>
+    <include file="../objects/object_sim/apple/apple.xml"/>
+    <include file="../objects/object_sim/banana/banana.xml"/>
+
+    <compiler angle="radian" autolimits="true" />
+	
+    <option noslip_iterations="20" cone="elliptic"
+            gravity="0 0 -9.82"/>
+
+	<!-- Tune this with MuJoCo Visualization -> Free Camera -> Align. The active viewer camera is configured in UR3ePnPEnv.init_viewer(). -->
+    <statistic center="1.8 1.1 1.7" extent="0.8" meansize="0.08" />
+
+    <visual>
+        <headlight diffuse="0.6 0.6 0.6" ambient="0.1 0.1 0.1" specular="0 0 0" />
+        <rgba haze="0.15 0.25 0.35 1" />
+
+		<!-- Tune this with MuJoCo Visualization -> Free Camera -> Align. The active viewer camera is configured in UR3ePnPEnv.init_viewer(). -->
+		<global azimuth="210" elevation="-35" offheight="1280" offwidth="1280"/>
+    </visual>
+
+    <asset>
+        <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512"
+                 height="3072" />
+        <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4"
+                 rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300" />
+        <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5"
+                  reflectance="0.2" />
+
+        <!-- Import the table mesh. -->
+        <mesh name ="table" file="../objects/table/sigmund_table.stl" scale= "1 1 1"/>
+		
+    </asset>
+
+    <worldbody>
+		<light pos="1.3 0.7 2.5" dir="0 0 -1" directional="true" />
+		<geom name="floor" size="0 0 0.05" type="plane" material="groundplane" />
+		<geom name="x-aixs" group="2" type="cylinder" contype="0" conaffinity="0"
+			fromto="0 0 0 1 0 0" size="0.01" rgba="1 0 0 1" />
+		<geom name="y-aixs" group="2" type="cylinder" contype="0" conaffinity="0"
+			fromto="0 0 0 0 1 0" size="0.01" rgba="0 1 0 1" />
+		<geom name="z-aixs" group="2" type="cylinder" contype="0" conaffinity="0"
+			fromto="0 0 0 0 0 1" size="0.01" rgba="0 0 1 1" />
+
+        <!-- Render two table meshes side by side for visualization only; these meshes are not used for collision. -->
+		<body name = "table1" euler="0 0 0" pos= "0.8 0 0.74" >
+		  <geom name = "table1" type="mesh" mesh="table" group="2" rgba="0.35 0.35 0.35 1" mass="0" contype="0" conaffinity="0"/>
+		</body>
+		<body name = "table2" euler="0 0 0" pos= "1.6 0 0.74" >
+		  <geom name = "table2" type="mesh" mesh="table" group="2" rgba="0.35 0.35 0.35 1" mass="0" contype="0" conaffinity="0"/>
+		</body>
+
+        <!-- Simple box collision proxy for the tabletop. -->
+		<body name="simple_table" pos="0.8 0.6 0.69" quat="1 0 0 0">
+			<geom name="simple_table" type="box" size="0.8 0.6 0.05" rgba="0.5 0.5 0.5 0.1"/>
+		</body>
+
+        <!-- Agent-view camera. -->
+        <body name="camera_agentview" pos="1.9 0.6 1.35">
+            <camera name="agentview" pos="0 0 0" xyaxes="0 1 0  -0.5 0 0.707" fovy="60" />
+        </body>
+
+        <!-- Side-view camera. -->
+        <body name="camera_sideview" pos="1.4 -0.1 1.3">
+            <camera name="sideview" pos="0 0 0" xyaxes="1 0 0 0 0.5 0.707" fovy="60" />
+        </body>
+
+        <!-- The wrist-mounted camera is defined in ur3e_ag95.xml and named egocentric. -->
+
+    </worldbody>
+
+
+</mujoco>

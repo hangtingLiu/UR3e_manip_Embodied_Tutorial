@@ -1,0 +1,9 @@
+<mujocoinclude model="apple">
+
+    <asset>
+        <mesh name="apple" file="apple.stl"/>
+        <mesh name="apple_contact0" file="contact0.stl"/>
+        <mesh name="apple_contact1" file="contact1.stl"/>
+    </asset>
+
+</mujocoinclude>

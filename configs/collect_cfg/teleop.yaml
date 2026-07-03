@@ -1,0 +1,31 @@
+env:
+  xml_path: Assets/scenes/scene.xml
+  seed: null
+  action_type: eef_pose
+  state_type: joint_angle
+  episodes: 50
+  fps: 30
+  render: true
+  stabilize_steps: 200
+  verbose: false
+  initial_joint_noise_deg: 3.0
+  episode_timeout_s: 60.0
+  # Save only after check_success() stays true for this long.
+  post_success_rollout_s: 1.0
+
+dataset:
+  repo_id: ur3e_pnp_teleop
+  root: Datasets/collect_data
+  fps: 30
+  image_size: [640, 480]
+  robot_type: ur3e_sim
+  overwrite: false
+
+task:
+  mode: single
+  object: banana
+  instruction_template: Place the {object} on the plate.
+
+logging:
+  dir: logs
+  console: false

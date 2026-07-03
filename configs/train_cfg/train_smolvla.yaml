@@ -1,0 +1,42 @@
+dataset:
+  repo_id: ur3e_pnp_teleop
+  root: Datasets/collect_data/ur3e_pnp_teleop
+
+policy:
+  type: smolvla
+  pretrained_path: Weights/smolvla_base
+  vlm_model_name: Weights/smolvlm2_500m
+  load_vlm_weights: true
+  device: cuda
+  push_to_hub: false
+  input_features:
+    observation.state:
+      type: STATE
+      shape: [7]
+    observation.images.agentview:
+      type: VISUAL
+      shape: [3, 480, 640]
+    observation.images.egocentric:
+      type: VISUAL
+      shape: [3, 480, 640]
+    observation.images.sideview:
+      type: VISUAL
+      shape: [3, 480, 640]
+  output_features:
+    action:
+      type: ACTION
+      shape: [7]
+
+output_dir: outputs/train/smolvla_ur3e
+job_name: smolvla_ur3e
+resume: false
+save_checkpoint: true
+save_freq: 10000
+batch_size: 32
+seed: 42
+num_workers: 8
+steps: 30000
+log_freq: 200
+
+wandb:
+  enable: false

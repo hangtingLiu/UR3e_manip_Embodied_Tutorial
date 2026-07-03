@@ -1,0 +1,24 @@
+env:
+  xml_path: Assets/scenes/scene.xml
+  seed: null
+  action_type: joint_angle
+  state_type: joint_angle
+  fps: 30
+  render: true
+  stabilize_steps: 100
+
+dataset:
+  repo_id: ur3e_pnp_teleop
+  # Can be either the exact dataset directory below or the parent directory
+  # Datasets/collect_data together with repo_id.
+  root: Datasets/collect_data/ur3e_pnp_teleop
+
+replay:
+  start_episode: 0
+  num_episodes: null
+  action_key: action
+  # Keep the final replayed pose visible after each episode.
+  post_episode_hold_s: 1.0
+
+logging:
+  dir: logs

@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Packaging / build
+build/
+dist/
+*.whl
+*.tar.gz
+
+# Test / coverage
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# uv / virtualenv
+.venv/
+.python-version
+
+# Local env / secrets
+.env
+.env.*
+!.env.example
+
+# Local runtime outputs
+logs/*
+!logs/.gitkeep
+outputs/*
+!outputs/.gitkeep
+Datasets/*
+!Datasets/.gitkeep
+Weights/*
+!Weights/.gitkeep
+!Weights/*/
+Weights/*/*
+!Weights/*/.gitkeep
+*.log
+
+# Large generated media/data
+*.mp4
+*.avi
+*.mov
+*.parquet
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# Experiment tracking
+wandb/
+mlruns/
+runs/
+tensorboard/
+
+# Notebook
+.ipynb_checkpoints/
+
+# Temp files
+*.tmp
+*.swp
+*.swo
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Third-party source trees are cloned locally.
+third_party/*
+!third_party/.gitkeep
