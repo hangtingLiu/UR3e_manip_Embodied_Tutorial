@@ -43,6 +43,8 @@ Weights/*/*
 
 # Large generated media/data
 *.mp4
+!/docs/demos/apple.mp4
+!/docs/demos/banana.mp4
 *.avi
 *.mov
 *.parquet

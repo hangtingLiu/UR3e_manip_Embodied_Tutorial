@@ -2,6 +2,10 @@
 
 `UR3e_manip_Embodied_Tutorial` is a research-oriented embodied manipulation tutorial and imitation-learning / vision-language-action pipeline for a UR3e robot with an AG95 gripper in MuJoCo. The Python package remains `ur3e_pnp`. The task is a fruit binary-classification pick-and-place problem: the policy receives a language instruction such as `Place the banana on the plate.`, selects the correct object from apple and banana, grasps it, and places it on the target plate.
 
+| Apple | Banana |
+| :---: | :---: |
+| [![MuJoCo replay of the apple pick-and-place episode](docs/demos/apple.gif)](docs/demos/apple.mp4 "Open the apple MP4") | [![MuJoCo replay of the banana pick-and-place episode](docs/demos/banana.gif)](docs/demos/banana.mp4 "Open the banana MP4") |
+
 The repository combines MuJoCo simulation, cuRobo V2 motion planning, LeRobot datasets, and policy training/deployment utilities in one workflow. It includes keyboard teleoperation data collection, cuRobo automatic data collection, LeRobot dataset replay, collision-sphere visualization, reference training YAMLs for DP, ACT, SmolVLA, Pi0, and Pi0.5, and inference YAMLs for switching between trained IL and VLA policies.
 
 The code layout is intentionally split by responsibility: command-line entry points live in `scripts/`, implementation lives in `source/ur3e_pnp/`, task and model settings live in `configs/`, and runtime artifacts are written to `logs/`, `Datasets/`, and `outputs/`.
@@ -65,10 +69,11 @@ Install uv if it is not already available:
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-Clone the local cuRobo source dependency before syncing the uv environment:
+Clone cuRobo and check out the tested revision before syncing the uv environment:
 
 ```bash
 git clone https://github.com/hangtingLiu/curobo.git third_party/curobo
+git -C third_party/curobo checkout 4b8a0d7041a6cd38586898b25a7850e89813cef9
 ```
 
 Create the virtual environment from the provided lock file and activate it:
@@ -80,7 +85,7 @@ source .venv/bin/activate
 
 The project is expected to ship with `uv.lock`, so reproduction should not require dependency resolution. The project metadata and dependency declarations are in [pyproject.toml](pyproject.toml). Pi0/Pi0.5 compatibility dependencies, including `num2words` and the LeRobot OpenPI-compatible `transformers` branch, are installed automatically by `uv sync --locked`.
 
-The local cuRobo dependency is configured as an editable source. The `third_party/` directory is kept in this repository as an empty placeholder; `third_party/curobo` should be cloned locally and is not meant to be committed into the main repository.
+The local cuRobo dependency is configured as an editable source. `uv.lock` records the path `third_party/curobo`, so the Git checkout above pins the source revision.
 
 ```toml
 nvidia-curobo = { path = "third_party/curobo", editable = true }
